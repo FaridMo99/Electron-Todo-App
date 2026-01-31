@@ -20,7 +20,7 @@ function Base() {
           <Sidebar todos={getTodos.todos ?? []} />
           <div className="w-full h-full overflow-scroll">
             <div className="w-full border-b overflow-hidden whitespace-nowrap text-ellipsis border-b-neutral-700 h-[13vh] font-semibold text-2xl flex justify-center items-center text-white">
-              {end || <Pen/>}
+              {end || "Home"}
             </div>
             <Outlet />
           </div>

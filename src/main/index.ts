@@ -9,13 +9,10 @@ const store = new StoreClass()
 
 // Handle IPC calls from the renderer
 ipcMain.on('set-store', (_, key, value) => {
-    console.log(1, key, value)
-
   store.set(key, value)
 })
 
 ipcMain.handle('get-store', (_, key) => {
-  console.log(2,key)
   return store.get(key)
 })
 

@@ -13,13 +13,14 @@ import { Field, FieldGroup } from './ui/field'
 import { Input } from './ui/input'
 import { Label } from './ui/label'
 import { Textarea } from './ui/textarea'
-import { useState, type SubmitEvent } from 'react'
+import { useRef, useState, type SubmitEvent } from 'react'
 import { useTodos } from '../utils/hooks/queries'
 import { Todo } from '../types/types'
 import { v4 } from 'uuid'
 
 function AddTodoPopup() {
-    const datee = new Date()
+  const datee = new Date()
+  const closeRef = useRef<HTMLButtonElement>(null)
     const [date, setDate] = useState<string>(datee.getDate().toString())
     const [content, setContent] = useState<string>("")
     const { saveTodo } = useTodos()
@@ -33,8 +34,9 @@ function AddTodoPopup() {
         }
 
     saveTodo.mutate(todo)
-
-    
+    setDate("")
+    setContent('')
+    closeRef.current?.click()
     }
 
 
@@ -68,7 +70,7 @@ function AddTodoPopup() {
           </FieldGroup>
           <DialogFooter className='flex justify-center items-center'>
             <DialogClose asChild>
-              <Button disabled={saveTodo.isPending} className='w-20'>Cancel</Button>
+              <Button ref={closeRef} disabled={saveTodo.isPending} className='w-20'>Cancel</Button>
             </DialogClose>
             <Button form='add' disabled={!date.trim() || !content || saveTodo.isPending} className='w-20' type="submit">Save</Button>
           </DialogFooter>
