@@ -1,23 +1,11 @@
-# to-do
+# gemini
 
 An Electron application with React and TypeScript
-
-## Recommended IDE Setup
-
-- [VSCode](https://code.visualstudio.com/) + [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) + [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
-
-## Project Setup
 
 ### Install
 
 ```bash
 $ npm install
-```
-
-### Development
-
-```bash
-$ npm run dev
 ```
 
 ### Build
@@ -31,4 +19,11 @@ $ npm run build:mac
 
 # For Linux
 $ npm run build:linux
+```
+
+#### Run locally on Mac
+
+```bash
+# after building the app you have to double click the .dmg file inside dist folder, move it into applications and run 
+$ npm run mac:local:unlock
 ```
