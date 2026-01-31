@@ -4,14 +4,18 @@ import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import Store from 'electron-store'
 
-const store = new Store()
+const StoreClass = (Store as any).default || Store
+const store = new StoreClass()
 
 // Handle IPC calls from the renderer
 ipcMain.on('set-store', (_, key, value) => {
+    console.log(1, key, value)
+
   store.set(key, value)
 })
 
 ipcMain.handle('get-store', (_, key) => {
+  console.log(2,key)
   return store.get(key)
 })
 

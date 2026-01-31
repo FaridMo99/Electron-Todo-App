@@ -1,19 +1,16 @@
 import { Todo } from '../types/types'
-import { Trash2 } from 'lucide-react'
+import { Loader2, Trash2 } from 'lucide-react'
 import { Card, CardContent, CardFooter } from './ui/card'
 import { Button } from './ui/button'
 import { MouseEvent, useState } from 'react'
 import { useTodos } from '../utils/hooks/queries'
-import toast from 'react-hot-toast'
-import { toastStyles } from '../constants/settings'
 
 function TodoCard({ todo }: { todo: Todo }) {
     const [showButton, setShowButton] = useState<boolean>(false)
-    const {deleteTodo} = useTodos()
+    const { deleteTodo } = useTodos()
 
     function clickHandler(_e:MouseEvent<HTMLButtonElement>) {
-        deleteTodo(todo.id)
-        toast.success("Deleted successfully", toastStyles)
+        deleteTodo.mutate(todo.id)
     }
 
 
@@ -21,13 +18,13 @@ function TodoCard({ todo }: { todo: Todo }) {
       <Card
           onMouseEnter={() => setShowButton(true)}
           onMouseLeave={()=>setShowButton(false)}
-          className='w-full flex flex-col bg-neutral-950 border-none text-white'>
-          <CardContent>
+          className='w-full flex flex-col bg-card border-neutral-800 hover:border-darkSecond/30 text-white'>
+          <CardContent className='wrap-anywhere'>
               {todo.content}
           </CardContent>
           <CardFooter className='flex h-4 justify-end'>
-              {showButton && <Button onClick={clickHandler}  className='cursor-pointer' variant={"outline"}>
-                  <Trash2 className='text-black'/>
+              {showButton && <Button disabled={deleteTodo.isPending} onClick={clickHandler}  className='cursor-pointer bg-neutral-900'>
+                  {deleteTodo.isPending ? <Loader2 className='animate-spin' /> : <Trash2 className='text-red-700'/>}
               </Button>}
           </CardFooter>
     </Card>
